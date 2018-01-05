@@ -14,3 +14,9 @@ The ForHLR cluster uses the [MOAB HPC][MOAB] Workload manager from **A**daptativ
 2. [Moab Commands](http://docs.adaptivecomputing.com/mwm/6-1-9/Content/a.gcommandoverview.html) from the AC website
 
 [MOAB]: http://www.adaptivecomputing.com/products/hpc-products/moab-hpc-suite-enterprise-edition/
+
+# Simulation framework
+
+## Conventions
+
+A summary of the various reference frames and angular conventions can be found [here](https://github.com/grand-mother/simulations/blob/master/GRANDAngularConventions.pdf). 
