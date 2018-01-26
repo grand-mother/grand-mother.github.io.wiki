@@ -50,3 +50,10 @@ upload or download data. There are several options at your disposal:
 
 __Note__ that this procedure needs to be done __only once__ for a given
 host/login nodes.
+
+## Data sets
+
+| Description | Location |
+|:-:|:-:|
+| Preliminary flat array simulation (__old data format__) | `~/grand/sim/flat-100x100km2` |
+| Hot spot cross-check | `~/grand/sim/hotspot-150x67` |
