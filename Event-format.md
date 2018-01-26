@@ -64,13 +64,12 @@ __deg__. Furthermore, __all coordinates__ are given in the __local simulation
 frame__ conforming to [__GRAND's convention__](https://github.com/grand-mother/simulations/blob/master/GRANDAngularConventions.pdf).
 
 #### `antennas`
-A (N,3) array with the (x,y,z) coordinates of the pre-selected antennas.
-The coordinates are given in the local simulation frame. **Note** that it is
-foreseen to add the antenna orientation data as well.
+A (N,5) array with the (x,y,z, &theta;, &phi;) coordinates of the pre-selected
+antennas. The coordinates are given in the local simulation frame.
 
-|     k, 0      |     k, 1      |     k, 2      |
-|:-------------:|:-------------:|:-------------:|
-| x<sub>k</sub> | y<sub>k</sub> | z<sub>k</sub> |
+|     k, 0      |     k, 1      |     k, 2      |     k, 3      |     k, 4      |
+|:-------------:|:-------------:|:-------------:|:-------------:|:-------------:|
+| x<sub>k</sub> | y<sub>k</sub> | z<sub>k</sub> | &theta;<sub>k</sub> | &phi;<sub>k</sub> |
 
 
 #### `decay`
@@ -84,23 +83,25 @@ frame.
 |:------:|:--------:|
 |   pid  | momentum |
 
+### `origin`
+The origine of the local frame, as `[latitude, longitude]`.
+
+|     0     |     1     |
+|:---------:|:---------:|
+| latitude  | longitude |
+
 #### `primaries`
-A JSON array containing candidate a sub-array of primaries for the decay and
-the corresponding number of Monte-Carlo trials. Each line of the sub-array
-contains a primary candidate as `[weight, energy, generation, production
+A JSON array containing candidate primaries for the decay. Each line of the
+array contains a primary candidate as `[weight, energy, generation, production
 vertex]`. The *generation* index indicates if the number of ancestors between
 the final &tau; decay and the primary &nu;, e.g. `generation=1` means that
 the &tau; directly originates from the primary &nu;. The corresponding &tau;
 *production vertex* is also given.
 
-**Note** that the primary *weight* is for a 1 / E<sup>2</sup> and a unit flux
-of <nobr>1 GeV<sup>-1</sup> m<sup>-2</sup> sr<sup>-1</sup>s<sup>-1</sup></nobr>.
-For a given primary flux model, &phi;(E) one needs to reweight as <nobr>
-&phi;(E) / E<sup>2</sup></nobr>.
-
-|     0     |          1         |
-|:---------:|:------------------:|
-| primaries | Monte-Carlo trials |
+**Note** that the primary *weight* is for a unit flux of
+<nobr>1 GeV<sup>-1</sup> m<sup>-2</sup> sr<sup>-1</sup>s<sup>-1</sup></nobr>.
+For a given primary flux model, &phi;(E) one needs to multiply by <nobr>
+&phi;(E)</nobr>.
 
 | 0, k, 0 | 0, k, 1 |  0, k, 2   |         0, k, 3         |
 |:-------:|:-------:|:----------:|:-----------------------:|
@@ -108,31 +109,32 @@ For a given primary flux model, &phi;(E) one needs to reweight as <nobr>
 
 #### `statistics`
 A JSON array containing summary statistics of the Monte-Carlo generation
-procedure, as : `[generation weight, Monte-Carlo trials]`. **Note** that the
-generation weight is homogeneous to anexposure times an energy. It is given
-in unit of <nobr>GeV m<sup>2</sup> sr</nobr>. Hence, the total/product of the
-Monte-Carlo weights is a rate in Hz.
+procedure, as : `[&tau; Monte-Carlo trials, &nu; Monte-Carlo trials]`.
 
-
-|          0        |          1         |
-|:-----------------:|:------------------:|
-| generation weight | Monte-Carlo trials |
+|              0           |             1           |
+|:------------------------:|:-----------------------:|
+| &tau; Monte-Carlo trials | &nu; Monte-Carlo trials |
 
 #### `tag`
 The event tag, unique identifier as a string. This tag is built from the
 &tau; properties at decay. In particular it contains the random seed of the
 decay.
 
-|   E    |    T    |   P   |         X         |         Y         |         Z         |    D   |
-|:------:|:-------:|:-----:|:-----------------:|:-----------------:|:-----------------:|:------:|
-| energy | &theta; | &phi; | x<sub>&tau;</sub> | y<sub>&tau;</sub> | z<sub>&tau;</sub> | *seed* |
+|   E    |    Z    |   A   |      La        |       Lo        |        H       |    D   |
+|:------:|:-------:|:-----:|:--------------:|:---------------:|:--------------:|:------:|
+| energy | &theta; | &phi; | &tau; latitude | &tau; longitude | &tau; altitude | *seed* |
 
 #### `tau_at_decay`
 The properties of the &tau; at its decay vertex. This is a JSON array
-containing the following data: `[energy, position, direction, altitude]`.
-The *position* and *direction* data are JSON 3-arrays. The direction is a unit
+containing the following data: `[weight, energy, position, direction, geodetic
+coordinates, horizontal coordinates]`. Note that the &tau; weight is its
+generation weight. For the event weight one needs to use the
+[primaries](#### `primaries`) weight together with a flux model.
+The *position* and *direction* data are given in the GRAND local frame as
+JSON 3-arrays. The geodetic coordinates are given as `[latitude, longitude,
+altitude]`. The horizontal one are `[zenith, azimuth]`. The direction is a unit
 vector along the &tau; momentum.
 
-|    0   |     1    |     2     |     3    |
-|:------:|:--------:|:---------:|:--------:|
-| energy | position | direction | altitude |
+|    0   |    1   |     2    |      3    |          4           |           5            |
+|:------:|:------:|:--------:|:---------:|:--------------------:|:----------------------:|
+| weight | energy | position | direction | geodetic coordinates | horizontal coordinates |
