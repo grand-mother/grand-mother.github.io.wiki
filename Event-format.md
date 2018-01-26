@@ -129,7 +129,7 @@ The properties of the &tau; at its decay vertex. This is a JSON array
 containing the following data: `[weight, energy, position, direction, geodetic
 coordinates, horizontal coordinates]`. Note that the &tau; weight is its
 generation weight. For the event weight one needs to use the
-[primaries](#### `primaries`) weight together with a flux model.
+[primaries](#primaries) weight together with a flux model.
 The *position* and *direction* data are given in the GRAND local frame as
 JSON 3-arrays. The geodetic coordinates are given as `[latitude, longitude,
 altitude]`. The horizontal one are `[zenith, azimuth]`. The direction is a unit
