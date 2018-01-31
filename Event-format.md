@@ -92,20 +92,21 @@ The origine of the local frame, as `[latitude, longitude]`.
 
 #### `primaries`
 A JSON array containing candidate primaries for the decay. Each line of the
-array contains a primary candidate as `[weight, energy, generation, production
-vertex]`. The *generation* index indicates if the number of ancestors between
-the final &tau; decay and the primary &nu;, e.g. `generation=1` means that
-the &tau; directly originates from the primary &nu;. The corresponding &tau;
-*production vertex* is also given.
+array contains a primary candidate as `[weight, energy, generation,
+medium, local coordinates, geodetic coordinates]`. The *generation* index
+indicates if the number of ancestors between the final &tau; decay and the
+primary &nu;, e.g. `generation=1` means that the &tau; directly originates from
+the primary &nu;. The *medium*, *local coordinates* and *geodetic coordinates*
+refer to the &tau; production vertex.
 
 **Note** that the primary *weight* is for a unit flux of
 <nobr>1 GeV<sup>-1</sup> m<sup>-2</sup> sr<sup>-1</sup>s<sup>-1</sup></nobr>.
 For a given primary flux model, &phi;(E) one needs to multiply by <nobr>
 &phi;(E)</nobr>.
 
-| 0, k, 0 | 0, k, 1 |  0, k, 2   |         0, k, 3         |
-|:-------:|:-------:|:----------:|:-----------------------:|
-|  weight |  energy | generation | &tau; production vertex |
+|   k, 0  |   k, 1  |    k, 2    |   k, 3  |           k, 4       |           k, 5         |
+|:-------:|:-------:|:----------:|:-------:|:--------------------:|:----------------------:|
+|  weight |  energy | generation |  medium | geodetic coordinates | horizontal coordinates |
 
 #### `statistics`
 A JSON array containing summary statistics of the Monte-Carlo generation
