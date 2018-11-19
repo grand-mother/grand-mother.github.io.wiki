@@ -17,9 +17,16 @@ upload or download data. There are several options at your disposal:
    by emulating an (ssh/ftp) connection. It can also be used in command line
    mode, or as a Python module.
 
-   _Installation_, can be done locally by cloning [ishell][ishell]. Follow the
-   corresponding instructions. Then, in order to add the `ishell` and `iinit`
-   binaries to your path you can source the `ishell/setup.sh` file.
+   _Installation_, can be done from [PyPi](https://pypi.org/project/irods-shell)
+   e.g. using pip:
+   ```bash
+   pip install --user irods-shell
+   ```
+   Alternatively, you can also clone the source and run `python setup.py install
+   --user`. Note that you'll need
+   [python-irodsclient](https://github.com/irods/python-irodsclient) to be
+   installed first. On Linux you might need to add `.local/bin` to your `PATH`
+   env variable, if not already done.
 
    >  On **fh1** ishell is _already installed_ in
    > `/project/fh1-project-huepra/le6232/soft/ishell`. Though you'll need to
