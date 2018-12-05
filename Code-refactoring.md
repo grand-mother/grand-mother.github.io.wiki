@@ -341,3 +341,111 @@ We need to specify data models for the following use cases:
     > but array indices for sub-categories, in order to avoid spamming strings
     > within the data. This however makes the data access unclear.
 
+---
+
+# Poll results
+
+6 people answered to the poll: `@kumiko`, `@oma ;-)`, `@n.renault.tinacci`,
+`@valentin` (x2) and `@zilles`.
+
+* **Python** is indeed the language that most of us (83%) are confident to use.
+  It is closely followed by C (67%) and C++ (50%).
+
+* There seem to be a majority in favour of using **Python 3** instead of 2.
+  > Then I would suggest switching to Python 3.7, without requiring backward
+  > compatibility.  Which means that we don't test that our code supports Python
+  > 2.7 for example. Otherwise, it would be too much maintenance work and
+  > compatibility hacks.  In addition, if not available, Python 3.7 can easily
+  > be installed locally, from the source, without root privileges.
+
+* Half of us frequently work on **OSX**. Nobody uses Windows fortunately.
+  > Let us target Linux and **OSX** as platforms. Those are both UNIX
+  > derivatives, so it should not be a lot of extra work. Travis & Docker can
+  > help automating tests for both platforms. 
+
+_To conclude on this part, I propose that our soft is based on **Python 3.7**,
+that we might ship with the source, if needed. It is meant to run on **Linux and
+OSX**._
+
+* Everyone seems to be happy with GitHub so far.
+  > Let us stick with it at moment.
+
+* Nobody complains using the GPL licenses.
+  > So far so good.
+
+* There is a consensus for using `The GRAND collaboration` as copyright owner.
+  > It might be fragile legally speaking, but anyway we write open source
+  > software with no economic value, except for us :P So this should not be a
+  > big deal.
+
+* There is as well a consensus for recognizing individual(s) authorship, but
+  there is no clear majority on how to do it technically.
+  > For technical reasons, I propose to add an extra `AUTHORS` file to the
+  > package, e.g. as
+  > [here](https://github.com/libgit2/libgit2/blob/master/AUTHORS). The pros of
+  > doing so, is that there is no need to modify the copyright notice in every
+  > source file, if the author list changes. The author list would be in
+  > alphabetic order.
+
+_To conclude on the licensing and authorship issues, I propose to distribute
+our soft under **LGPL-3.0** license, using **`The GRAND collaboration`** as
+copyright owner. Individual authorship is however recognised in a separate
+**`AUTHORS`** file._
+
+* Everyone uses `pip` for installing Python packages. Nobody manually calls the
+  `setup.py` script.
+  > I propose to distribute the soft over PyPi. It provides strict versioning
+  > and automatic install, with dependencies, using `pip`. There is an issue
+  > however. PyPi doesn't manage groups. A package can have multiple maintainers
+  > though. Then we have two possibilities:
+  > 1. We create a `GRAND developers` account on PyPi. This requires a contact
+  >    email though. Maybe we could create a GRAND-SOFT-L distribution list and
+  >    provide it as contact email? PyPi might need to be able to post on this
+  >    list though, which might be blocked by CC IN2P3?
+  >
+  > 2. Packages are managed by their author(s). Consequently, every author
+  >    would need to create an account on PyPi.
+  >
+  > We could also use a mix of both. Have a generic `GRAND developers account`
+  > but add willing authors to the list of maintainers.
+
+* Nobody uses doc generation tools. We don't want this to be constraining.
+  > I will try to setup something rather light, that provides a diagnostic of
+  > what functions & classes are exported by a package. This is in order to
+  > incite people writing a few lines describing the input, output and intended
+  > usage It could also be useful for pruning the code from obsolete features.
+
+* Everyone seems to be OK following PEP8.
+  > `autopep8` is shipped with the framework. So this should be a minimum
+  > effort.
+
+* Nobody, except me (@valentin), uses automatic code checking tools.
+  > This will be partly handled by the framework and GitHub as well. The
+  > framework also provides tools for adding unit tests. A code coverage is
+  > systematically produced by GitHub at each commit. This will be a measure of
+  > the code reliability. It also allows to check if there are parts of the code
+  > that are never used, and to cross-check if this is intended or not?
+  >
+  > Using the unit tests tools will require to modify a bit our habits and to
+  > learn new things. Instead of testing a new feature of the code with a hack,
+  > or so, one writes a formated test that persists over time. The Python
+  > `unittest` module eases this work. For example it allows to simply test the
+  > exit status of a Python executable, etc.
+
+_To conclude on the code quality control and distribution, there will be new
+tools to learn. Those are however standard Python utilities, i.e. not specific
+to GRAND. These skills will be useful for any Python project. In addition, some
+of these tools will be called automatically, by the framework. None is mandatory
+as now. The learning is intended to be progressive. I'll have to provide
+examples and tutorials._
+
+* There seem to be a slight preference for Horizontal coordinates over the
+  current GRAND ones. However only half of us participated to the poll.
+  > If to change the coordinate system this is probably the right time to do so.
+  > Using a well known & documented system has some advantages. We can simply
+  > refer to it, and its easy to find algorithms, docs, & examples using it.
+
+* There is a consensus for using degrees rather than radians. Energy and masses
+  would be in eV or GeV as well. There is no clear preference between eV or GeV.
+  > Libraries & tools from Particle Physics tend to use GeV. But maybe eV is
+  > more used in the astro community?
