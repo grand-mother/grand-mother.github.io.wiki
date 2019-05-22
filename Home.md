@@ -15,6 +15,8 @@ The ForHLR cluster uses the [MOAB HPC][MOAB] Workload manager from **A**daptativ
 
 [MOAB]: http://www.adaptivecomputing.com/products/hpc-products/moab-hpc-suite-enterprise-edition/
 
+_To be updated: Workload managing is now done with SLURM! _
+
 # Simulation framework
 
 ## Conventions
